@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>A Court of December Dreams — ACOTAR Advent Calendar</title>
+
+    <!-- Google Fonts: Cinzel (Fantasy Display), Cormorant Garamond (Book Quotes), Inter (UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Night Court & Velaris Design Tokens -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        night: {
+                            950: '#050712',
+                            900: '#090d22',
+                            850: '#0e1433',
+                            800: '#141c45',
+                            700: '#1f2b66'
+                        },
+                        starfall: {
+                            light: '#fbe599',
+                            DEFAULT: '#e6c25b',
+                            dark: '#b8922e'
+                        },
+                        parchment: {
+                            DEFAULT: '#f7efd9',
+                            muted: '#cfc3a6'
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'Georgia', 'serif'],
+                        serifBook: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'starlight': '0 0 28px rgba(230, 194, 91, 0.25)',
+                        'door': '0 14px 35px -8px rgba(2, 4, 15, 0.85), inset 0 1px 0 rgba(251, 229, 153, 0.22)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        html, body {
+            background-color: #050712;
+            color: #f7efd9;
+            width: 100%;
+            min-height: 100dvh;
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+
+        /* Ambient Night Court Nebula Backdrop */
+        .night-court-bg {
+            background:
+                radial-gradient(ellipse at 18% 12%, rgba(56, 72, 168, 0.28) 0%, transparent 52%),
+                radial-gradient(ellipse at 82% 20%, rgba(122, 68, 168, 0.20) 0%, transparent 48%),
+                radial-gradient(ellipse at 50% 88%, rgba(230, 194, 91, 0.10) 0%, transparent 55%),
+                linear-gradient(180deg, #050712 0%, #090d22 50%, #050712 100%);
+        }
+
+        /* 3D Advent Door Perspective & Full-Card Collector's Edition Hardcover */
+        .door-perspective {
+            perspective: 1300px;
+        }
+
+        .door-card {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .door-card:hover:not(.is-locked) {
+            transform: translateY(-6px) rotateZ(-0.5deg);
+        }
+
+        .door-front {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-origin: left center;
+            transition: transform 0.72s cubic-bezier(0.32, 1.28, 0.58, 1);
+            backface-visibility: hidden;
+            border-radius: 3px 13px 13px 3px;
+            box-shadow:
+                -4px 12px 28px -6px rgba(2, 4, 15, 0.92),
+                inset 14px 0 18px -10px rgba(0, 0, 0, 0.65),
+                inset 2px 0 3px rgba(255, 255, 255, 0.22),
+                inset -1px 0 2px rgba(0, 0, 0, 0.65);
+            overflow: hidden;
+        }
+
+        /* Subtle Woven Cloth Hardcover Grain & Spine Hinge Groove */
+        .door-front::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(90deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 1px, transparent 1px, transparent 3px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Hot-Stamped Double Gold Foil Frame */
+        .door-front::after {
+            content: '';
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            bottom: 7px;
+            left: 18px;
+            border: 1px solid rgba(251, 229, 153, 0.48);
+            box-shadow: inset 0 0 0 2px rgba(5, 7, 18, 0.22), inset 0 0 0 3px rgba(230, 194, 91, 0.25);
+            border-radius: 2px 8px 8px 2px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .door-card.is-swinging .door-front {
+            transform: rotateY(-115deg);
+        }
+
+        .door-inner-reveal {
+            position: absolute;
+            inset: 0;
+            border-radius: 3px 13px 13px 3px;
+            background: #070a1c;
+            border: 1px solid rgba(230, 194, 91, 0.35);
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        /* Left Spine Binding Strip with Raised Gold Foil Bands */
+        .book-spine-strip {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 13px;
+            background: linear-gradient(90deg, rgba(0,0,0,0.52) 0%, rgba(255,255,255,0.14) 38%, rgba(0,0,0,0.48) 78%, rgba(0,0,0,0.72) 100%);
+            border-right: 1px solid rgba(251, 229, 153, 0.32);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .book-spine-band {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(184,146,46,0.4), rgba(251,229,153,0.85), rgba(184,146,46,0.4));
+            box-shadow: 0 1px 1px rgba(0,0,0,0.65);
+        }
+
+        /* Miniature Hardcover Book Jacket (Inside Reveal Modal) */
+        .book-jacket {
+            position: relative;
+            border-radius: 2px 7px 7px 2px;
+            box-shadow:
+                -3px 5px 14px rgba(0, 0, 0, 0.8),
+                inset 6px 0 8px rgba(0, 0, 0, 0.45),
+                inset 2px 0 2px rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+        }
+        .book-jacket::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 5px;
+            width: 1.5px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.5), rgba(251,229,153,0.35), rgba(0,0,0,0.5));
+            pointer-events: none;
+        }
+        .book-jacket::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            bottom: 3px;
+            left: 8px;
+            border: 1px solid rgba(251, 229, 153, 0.45);
+            border-radius: 1px 5px 5px 1px;
+            pointer-events: none;
+        }
+
+        /* Collector's Edition Rich Cloth Book Palettes */
+        .book-acotar {
+            background:
+                radial-gradient(circle at 58% 38%, rgba(220, 38, 38, 0.42) 0%, transparent 62%),
+                linear-gradient(155deg, #881337 0%, #580c21 55%, #2d0510 100%);
+        }
+        .book-acomaf {
+            background:
+                radial-gradient(circle at 58% 38%, rgba(20, 184, 166, 0.34) 0%, transparent 62%),
+                linear-gradient(155deg, #115e59 0%, #0b3b49 55%, #051c29 100%);
+        }
+        .book-acowar {
+            background:
+                radial-gradient(circle at 58% 38%, rgba(34, 197, 94, 0.30) 0%, transparent 62%),
+                linear-gradient(155deg, #14532d 0%, #0c3b24 55%, #041d11 100%);
+        }
+        .book-acofas {
+            background:
+                radial-gradient(circle at 58% 38%, rgba(96, 165, 250, 0.36) 0%, transparent 62%),
+                linear-gradient(155deg, #1e3a8a 0%, #172554 55%, #0b1330 100%);
+        }
+        .book-acosf {
+            background:
+                radial-gradient(circle at 58% 38%, rgba(249, 115, 22, 0.38) 0%, transparent 62%),
+                linear-gradient(155deg, #9a3412 0%, #651f0c 55%, #310d05 100%);
+        }
+
+        /* Starlight Shimmer Loader */
+        @keyframes starPulse {
+            0%, 100% { opacity: 0.45; transform: scale(0.96); }
+            50% { opacity: 1; transform: scale(1.04); }
+        }
+        .animate-star-pulse {
+            animation: starPulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal-in {
+            animation: modalFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes bookWardShake {
+            0%, 100% { transform: translateX(0) rotateZ(0deg); }
+            20% { transform: translateX(-5px) rotateZ(-1.5deg); }
+            40% { transform: translateX(5px) rotateZ(1.5deg); }
+            60% { transform: translateX(-4px) rotateZ(-1deg); }
+            80% { transform: translateX(4px) rotateZ(1deg); }
+        }
+        .animate-ward-shake {
+            animation: bookWardShake 0.42s ease-in-out;
+        }
+
+        @keyframes firstGiftPulse {
+            0%, 100% { box-shadow: 0 0 18px rgba(230, 194, 91, 0.35); }
+            50% { box-shadow: 0 0 34px rgba(251, 229, 153, 0.75); }
+        }
+        .first-gift-highlight {
+            animation: firstGiftPulse 2.4s ease-in-out infinite;
+            border-radius: 3px 13px 13px 3px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #253170;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b8922e;
+        }
+    </style>
+</head>
+<body class="night-court-bg min-h-[100dvh] w-full font-sans antialiased selection:bg-starfall/30 selection:text-starfall-light">
+    <!-- Starfall Background Canvas -->
+    <canvas id="starfallCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- ===================================================================== -->
+    <!-- FIRST-SEE WELCOME SPLASH SCREEN (Minimal Surprise Entrance)           -->
+    <!-- ===================================================================== -->
+    <section id="welcomeSplash" class="fixed inset-0 z-50 min-h-[100dvh] w-full flex items-center justify-center px-6 bg-night-950/96 backdrop-blur-md transition-opacity duration-700">
+        <button id="enterCalendarBtn" type="button" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-starfall-dark via-starfall to-starfall-light text-night-950 font-cinzel text-sm sm:text-base font-extrabold uppercase tracking-[0.14em] shadow-[0_0_32px_rgba(230,194,91,0.45)] hover:brightness-110 active:scale-[0.98] transition cursor-pointer">
+            Open Your First December Gift
+        </button>
+    </section>
+
+    <!-- Main Page Container (Full-Screen Mobile Fit) -->
+    <div class="relative z-10 w-full min-h-[100dvh] flex flex-col justify-between max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 pt-3.5 sm:pt-6 pb-6 sm:pb-10">
+        <div>
+            <!-- Top Utility Bar (Clean Mobile-Optimized) -->
+            <nav class="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-6">
+                <!-- Left: Claimed Vouchers Counter -->
+                <div class="flex items-center">
+                    <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-cinzel tracking-wider text-starfall-light bg-night-900/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-starfall/30 shadow-md">
+                        <i data-lucide="badge-check" class="w-3.5 h-3.5 text-starfall shrink-0"></i>
+                        <span id="claimedCounterText">0 Vouchers Claimed</span>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Controls -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <!-- Preview All Days Switch -->
+                    <button id="previewToggleBtn" type="button" class="flex items-center gap-1.5 text-[11px] sm:text-xs font-medium px-2.5 sm:px-3 py-2 rounded-full bg-night-900/90 hover:bg-night-800 text-parchment border border-starfall/30 transition shadow-md cursor-pointer">
+                        <i data-lucide="eye" class="w-3.5 h-3.5 text-starfall shrink-0"></i>
+                        <span id="previewToggleLabel">Preview All: OFF</span>
+                    </button>
+
+                    <!-- Sound Toggle -->
+                    <button id="soundToggleBtn" type="button" aria-label="Toggle Celestial Chime" class="flex items-center gap-1.5 text-[11px] sm:text-xs font-medium px-2.5 sm:px-3 py-2 rounded-full bg-night-900/90 hover:bg-night-800 text-parchment border border-starfall/30 transition shadow-md cursor-pointer">
+                        <i id="soundIconOn" data-lucide="volume-2" class="w-3.5 h-3.5 text-starfall shrink-0"></i>
+                        <i id="soundIconOff" data-lucide="volume-x" class="w-3.5 h-3.5 text-parchment-muted hidden shrink-0"></i>
+                        <span>Chime</span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Hero Header Banner -->
+            <header class="text-center max-w-3xl mx-auto mb-5 sm:mb-8">
+                <!-- Ramiel Three-Star Night Court Emblem -->
+                <div class="inline-flex flex-col items-center justify-center mb-2 sm:mb-3">
+                    <svg class="w-12 h-9 sm:w-16 sm:h-12 text-starfall drop-shadow-[0_0_12px_rgba(230,194,91,0.55)]" viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Three Stars -->
+                        <path d="M60 4L62.2 10.8L69 13L62.2 15.2L60 22L57.8 15.2L51 13L57.8 10.8L60 4Z" fill="#fbe599"/>
+                        <path d="M36 16L37.6 20.8L42.4 22.4L37.6 24L36 28.8L34.4 24L29.6 22.4L34.4 20.8L36 16Z" fill="#e6c25b"/>
+                        <path d="M84 16L85.6 20.8L90.4 22.4L85.6 24L84 28.8L82.4 24L77.6 22.4L82.4 20.8L84 16Z" fill="#e6c25b"/>
+                        <!-- Ramiel Mountain Peaks -->
+                        <path d="M14 76L44 36L56 52L60 28L76 54L84 44L106 76H14Z" stroke="#e6c25b" stroke-width="2" fill="rgba(16, 22, 58, 0.75)" stroke-linejoin="round"/>
+                        <path d="M47 45L60 28L71 46" stroke="#fbe599" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="text-[10px] sm:text-[11px] font-cinzel uppercase tracking-[0.26em] sm:tracking-[0.32em] text-starfall-light/90 mt-1">A Court of December Dreams</span>
+                </div>
+
+                <h1 id="calendarMainTitle" class="font-cinzel text-2xl sm:text-4xl md:text-5xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-b from-starfall-light via-starfall to-starfall-dark drop-shadow-sm mb-3 sm:mb-4 px-1">
+                    25 Days of Starlight &amp; Dreams
+                </h1>
+
+                <!-- High-Contrast Quote Card -->
+                <div class="bg-night-900/90 backdrop-blur-md border border-starfall/45 rounded-2xl px-4 py-3 sm:px-5 sm:py-4 shadow-starlight max-w-2xl mx-auto">
+                    <p id="calendarSubtitle" class="font-serifBook italic text-base sm:text-2xl md:text-[26px] font-semibold text-starfall-light leading-snug tracking-wide">
+                        “To the stars who listen—and the dreams that are answered.”
+                    </p>
+                </div>
+            </header>
+
+            <!-- 25-Day December Collector's Edition Hardcover Grid -->
+            <main class="w-full">
+                <div id="calendarGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-4 w-full">
+                    <!-- Collector's Edition Hardcover Books rendered dynamically via JS -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- REVEAL MODAL (Full-Phone-Screen Edge-to-Edge on Mobile)               -->
+    <!-- ===================================================================== -->
+    <div id="revealModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-night-950/95 backdrop-blur-md">
+        <div class="min-h-[100dvh] w-full flex items-stretch sm:items-center justify-center p-0 sm:p-5">
+            <div class="relative w-full min-h-[100dvh] sm:min-h-0 max-w-xl bg-night-900 border-0 sm:border sm:border-starfall/50 rounded-none sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col justify-between animate-modal-in">
+                <div>
+                    <!-- Sticky Top Modal Header Bar (Keeps Portrait 100% Unobstructed on Phones) -->
+                    <div class="sticky top-0 z-20 flex items-center justify-between gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 bg-night-950/95 backdrop-blur-md border-b border-starfall/30">
+                        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                            <span id="modalDayBadge" class="px-2.5 py-1 rounded-full bg-night-900 border border-starfall/55 text-starfall-light font-cinzel text-[11px] sm:text-xs font-bold tracking-wider shrink-0">
+                                December 1
+                            </span>
+                            <span id="modalBookBadge" class="px-2.5 py-1 rounded-full bg-night-900 border border-starfall/30 text-parchment font-cinzel text-[10px] sm:text-[11px] tracking-wider truncate">
+                                A Court of Mist and Fury
+                            </span>
+                        </div>
+
+                        <!-- Close Button -->
+                        <button id="closeRevealModalBtn" type="button" aria-label="Close card" class="shrink-0 w-9 h-9 rounded-full bg-night-900 hover:bg-night-800 text-parchment hover:text-starfall-light border border-starfall/45 flex items-center justify-center transition shadow cursor-pointer">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Uncovered Full-Bleed Portrait Container -->
+                    <div class="relative w-full aspect-[4/3] bg-night-950 overflow-hidden border-b border-starfall/35">
+                        <img id="modalImage" alt="Prythian Portrait" class="w-full h-full object-cover object-top transition-opacity duration-500" />
+
+                        <!-- Starlight Loading State while AI Portrait Summons -->
+                        <div id="portraitLoadingOverlay" class="absolute inset-0 hidden flex-col items-center justify-center bg-gradient-to-b from-night-850 via-night-900 to-night-950 p-6 text-center">
+                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-starfall/50 bg-night-950/70 flex items-center justify-center mb-3 animate-star-pulse shadow-starlight">
+                                <i data-lucide="sparkles" class="w-7 h-7 sm:w-8 sm:h-8 text-starfall"></i>
+                            </div>
+                            <p class="font-cinzel text-xs sm:text-base text-starfall-light tracking-wider uppercase">Summoning Detailed Portrait...</p>
+                            <p class="font-serifBook italic text-sm text-parchment-muted mt-1">Weaving starlight and shadow from the Night Court</p>
+                        </div>
+
+                        <!-- Retry Overlay if Network Throttled -->
+                        <div id="portraitErrorOverlay" class="absolute inset-0 hidden flex-col items-center justify-center bg-night-950/95 p-6 text-center">
+                            <p class="font-cinzel text-sm text-starfall-light mb-3">The starlight veil flickered for a moment.</p>
+                            <button id="retryPortraitBtn" type="button" class="px-4 py-2 rounded-full bg-starfall text-night-950 font-cinzel text-xs font-bold tracking-wider hover:brightness-110 transition cursor-pointer">
+                                Summon Portrait Again
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card Body: Character Title + Iconic Book Quote + Love Note + Claimable Voucher -->
+                    <div class="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
+                        <!-- Character / Creature Name (Placed cleanly below portrait so no art is covered) -->
+                        <div>
+                            <h2 id="modalTitle" class="font-cinzel text-lg sm:text-2xl font-bold text-starfall-light leading-snug">
+                                Rhysand
+                            </h2>
+                        </div>
+
+                        <!-- Iconic Book Quote Box with Realistic Hardcover Book Cover -->
+                        <div class="bg-night-950/90 border border-starfall/35 rounded-2xl p-3.5 sm:p-4 relative flex items-center gap-3 sm:gap-4">
+                            <!-- Realistic Miniature Hardcover Book Edition -->
+                            <div id="modalBookCover" class="book-jacket book-acomaf w-14 h-20 sm:w-20 sm:h-28 shrink-0 flex flex-col justify-between p-1.5 sm:p-2 text-center select-none">
+                                <span class="text-[5px] sm:text-[6px] font-cinzel tracking-[0.16em] text-starfall-light/90 uppercase pl-1 sm:pl-1.5">Sarah J. Maas</span>
+                                <div id="modalBookCoverEmblem" class="flex items-center justify-center pl-1 sm:pl-1.5 text-starfall-light scale-75 sm:scale-100"></div>
+                                <span id="modalBookCoverTitle" class="font-cinzel text-[6.5px] sm:text-[8px] font-bold leading-tight text-starfall-light drop-shadow pl-1 sm:pl-1.5">A Court of Mist and Fury</span>
+                            </div>
+
+                            <div class="flex-1 min-w-0">
+                                <blockquote id="modalQuote" class="font-serifBook italic text-base sm:text-xl text-parchment leading-relaxed">
+                                    “There you are. I’ve been looking for you.”
+                                </blockquote>
+                                <p id="modalQuoteSource" class="mt-1.5 sm:mt-2 text-[11px] sm:text-xs font-cinzel tracking-wider text-starfall uppercase">
+                                    — Rhysand, A Court of Mist and Fury
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Personal Love Letter Box -->
+                        <div class="bg-gradient-to-br from-night-850/90 to-night-950/90 border border-starfall/25 rounded-2xl p-3.5 sm:p-4">
+                            <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-cinzel uppercase tracking-widest text-starfall mb-1.5">
+                                <i data-lucide="moon-star" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span>A Note Written For You</span>
+                            </div>
+                            <p id="modalMessage" class="font-serifBook text-base sm:text-[19px] text-parchment leading-relaxed">
+                                Out of every star in the night sky and every possible timeline, finding you is my biggest blessing. Happy December 1st, my love.
+                            </p>
+                        </div>
+
+                        <!-- Claimable Court of Dreams Date / Gift Voucher -->
+                        <div id="voucherBox" class="rounded-2xl border border-dashed border-starfall/60 bg-night-950/85 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-cinzel uppercase tracking-[0.22em] text-starfall block">Court of Dreams Voucher</span>
+                                <p id="modalVoucherText" class="font-cinzel text-sm sm:text-base font-semibold text-parchment mt-0.5 leading-snug">
+                                    Foot Massage
+                                </p>
+                            </div>
+                            <button id="claimVoucherBtn" type="button" class="w-full sm:w-auto shrink-0 px-4 py-2.5 rounded-xl font-cinzel text-xs font-bold tracking-wider uppercase transition cursor-pointer bg-gradient-to-r from-starfall-dark via-starfall to-starfall-light text-night-950 hover:brightness-110 shadow-starlight">
+                                Claim Voucher
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Prev / Next Day Navigation -->
+                <div class="px-4 sm:px-6 pb-4 sm:pb-6">
+                    <div class="flex items-center justify-between gap-2 pt-3 pb-2 sm:pb-0 border-t border-starfall/20">
+                        <button id="prevDayBtn" type="button" class="flex items-center justify-center gap-1 px-3 sm:px-3.5 py-2.5 rounded-xl bg-night-850 hover:bg-night-800 text-parchment text-xs font-cinzel tracking-wider border border-starfall/25 transition cursor-pointer">
+                            <i data-lucide="chevron-left" class="w-4 h-4 text-starfall shrink-0"></i>
+                            <span>Prev</span>
+                        </button>
+                        <span id="modalFooterCounter" class="text-[11px] sm:text-xs font-cinzel text-parchment-muted tracking-widest whitespace-nowrap">
+                            DAY 1 OF 25
+                        </span>
+                        <button id="nextDayBtn" type="button" class="flex items-center justify-center gap-1 px-3 sm:px-3.5 py-2.5 rounded-xl bg-night-850 hover:bg-night-800 text-parchment text-xs font-cinzel tracking-wider border border-starfall/25 transition cursor-pointer">
+                            <span>Next</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-starfall shrink-0"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LOCKED BOOK "PATIENCE, HIGH LADY..." MODAL                            -->
+    <!-- ===================================================================== -->
+    <div id="lockedModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-night-950/88 backdrop-blur-md">
+        <div class="relative w-full max-w-sm bg-night-900 border border-starfall/55 rounded-3xl px-6 py-8 shadow-2xl text-center animate-modal-in">
+            <button id="closeLockedModalBtn" type="button" aria-label="Close" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-night-950 hover:bg-night-800 text-parchment border border-starfall/35 flex items-center justify-center cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="w-16 h-16 mx-auto rounded-full bg-night-850 border border-starfall/55 flex items-center justify-center mb-4 shadow-starlight">
+                <svg class="w-8 h-8 text-starfall-light drop-shadow-[0_0_10px_rgba(230,194,91,0.55)]" viewBox="0 0 24 24" fill="rgba(230, 194, 91, 0.22)" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                </svg>
+            </div>
+
+            <h3 class="font-cinzel text-2xl sm:text-[26px] font-bold text-starfall-light tracking-wide">
+                Patience, High Lady...
+            </h3>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CUSTOMIZATION STUDIO MODAL (Add Couple Photos & Edit Love Notes)      -->
+    <!-- ===================================================================== -->
+    <div id="editorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-night-950/90 backdrop-blur-md overflow-y-auto">
+        <div class="relative w-full max-w-2xl bg-night-900 border border-starfall/50 rounded-3xl shadow-2xl overflow-hidden my-auto animate-modal-in">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 bg-night-950 border-b border-starfall/30">
+                <div>
+                    <span class="text-[10px] font-cinzel uppercase tracking-[0.26em] text-starfall">High Lord's Studio</span>
+                    <h3 class="font-cinzel text-lg sm:text-xl font-bold text-starfall-light">Customize Photos &amp; Love Notes</h3>
+                </div>
+                <button id="closeEditorModalBtn" type="button" aria-label="Close Customize Studio" class="w-9 h-9 rounded-full bg-night-900 hover:bg-night-800 text-parchment border border-starfall/35 flex items-center justify-center cursor-pointer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Modal Form Body -->
+            <div class="p-5 sm:p-6 space-y-5 max-h-[78vh] overflow-y-auto">
+                <!-- Select Day to Edit -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="editorDaySelect" class="block text-xs font-cinzel uppercase tracking-wider text-starfall mb-1.5">Select December Day</label>
+                        <select id="editorDaySelect" class="w-full rounded-xl bg-night-950 border border-starfall/40 px-3.5 py-2.5 text-sm text-parchment focus:outline-none focus:border-starfall">
+                            <!-- Populated 1..25 via JS -->
+                        </select>
+                    </div>
+                    <div>
+                        <label for="editDayBook" class="block text-xs font-cinzel uppercase tracking-wider text-starfall mb-1.5">Hardcover Book Edition</label>
+                        <select id="editDayBook" class="w-full rounded-xl bg-night-950 border border-starfall/40 px-3.5 py-2.5 text-sm text-parchment focus:outline-none focus:border-starfall">
+                            <option value="ACOTAR">Book I — A Court of Thorns and Roses (Crimson)</option>
+                            <option value="ACOMAF">Book II — A Court of Mist and Fury (Teal)</option>
+                            <option value="ACOWAR">Book III — A Court of Wings and Ruin (Emerald)</option>
+                            <option value="ACOFAS">Book IV — A Court of Frost and Starlight (Sapphire)</option>
+                            <option value="ACOSF">Book V — A Court of Silver Flames (Ember)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Portrait / Couple Photo Preview & Upload -->
+                <div class="bg-night-950/90 border border-starfall/30 rounded-2xl p-4">
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <div class="w-full sm:w-44 aspect-[4/3] rounded-xl bg-night-900 border border-starfall/35 overflow-hidden shrink-0 flex items-center justify-center">
+                            <img id="editDayPreviewImg" alt="Preview" class="w-full h-full object-cover object-top hidden" />
+                            <div id="editDayPreviewPlaceholder" class="text-center p-3">
+                                <i data-lucide="sparkles" class="w-6 h-6 text-starfall mx-auto mb-1"></i>
+                                <span class="text-[11px] font-cinzel text-parchment-muted block">AI Portrait Queued</span>
+                            </div>
+                        </div>
+
+                        <div class="flex-1 space-y-2.5 w-full">
+                            <p id="editDayImageStatus" class="text-xs text-parchment-muted leading-relaxed">
+                                Detailed AI character/dragon portrait is active, or upload your own couple photo below.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-starfall text-night-950 font-cinzel text-xs font-bold tracking-wider hover:brightness-110 transition cursor-pointer">
+                                    <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                                    <span>Upload Your Photo</span>
+                                    <input id="editPhotoFileInput" type="file" accept="image/*" class="hidden" />
+                                </label>
+                                <button id="editorRegenAiBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-night-850 hover:bg-night-800 text-starfall-light border border-starfall/40 font-cinzel text-xs tracking-wider transition cursor-pointer">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-starfall"></i>
+                                    <span>Use / Refresh AI Portrait</span>
+                                </button>
+                            </div>
+                            <input id="editDayImageUrl" type="url" placeholder="Or paste an image URL (https://...)" class="w-full rounded-xl bg-night-900 border border-starfall/30 px-3 py-2 text-xs text-parchment focus:outline-none focus:border-starfall" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Title & Quote -->
+                <div>
+                    <label for="editDayTitle" class="block text-xs font-cinzel uppercase tracking-wider text-starfall mb-1.5">Character / Dragon / Moment Title</label>
+                    <input id="editDayTitle" type="text" class="w-full rounded-xl bg-night-950 border border-starfall/40 px-3.5 py-2.5 text-sm text-parchment focus:outline-none focus:border-starfall" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label for="editDayQuote" class="block text-xs font-cinzel uppercase tracking-wider text-starfall mb-1.5">Book Quote</label>
+                        <textarea id="editDayQuote" rows="2" class="w-full rounded-xl bg-night-950 border border-starfall/40 px-3.5 py-2 text-sm text-parchment focus:outline-none focus:border-starfall"></textarea>
+                    </div>
+                    <div>
+                        <label for="editDayQuoteSource" class="block text-xs font-cinzel uppercase tracking-wider text-starfall mb-1.5">Speaker &amp; Book</label>
+                        <input id="editDayQuoteSource" type="text" class="w-full rounded-xl bg-night-950 border border-starfall/40 px-3.5 py-2.5 text-sm text-parchment focus:outline-none focus:border-starfall" />
+                    </div>
+                </div>
+
+                <!-- Love Letter -->
+                <div>
+                    <label for="editDayMessage" class="block text-xs font-cinzel uppercase tracking-wider text-starfall mb-1.5">Your Love Letter / Reminder For Her</label>
+                    <textarea id="editDayMessage" rows="3" class="w-full rounded-xl bg-night-950 border border-starfall/40 px-3.5 py-2.5 text-sm text-parchment focus:outline-none focus:border-starfall"></textarea>
+                </div>
+
+                <!-- Claimable Voucher -->
+                <div>
+                    <label for="editDayVoucher" class="block text-xs font-cinzel uppercase tracking-wider text-starfall mb-1.5">Claimable Date / Gift Voucher</label>
+                    <input id="editDayVoucher" type="text" class="w-full rounded-xl bg-night-950 border border-starfall/40 px-3.5 py-2.5 text-sm text-parchment focus:outline-none focus:border-starfall" />
+                </div>
+
+                <button id="saveDayChangesBtn" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-starfall-dark via-starfall to-starfall-light text-night-950 font-cinzel text-xs font-bold uppercase tracking-wider hover:brightness-110 transition shadow-starlight cursor-pointer">
+                    Save Changes for This Day
+                </button>
+            </div>
+
+            <!-- Modal Footer Utilities -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-6 py-3.5 bg-night-950 border-t border-starfall/30">
+                <button id="copyConfigBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-cinzel text-starfall-light hover:text-starfall transition cursor-pointer">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>Copy Config Code</span>
+                </button>
+                <button id="resetAllDataBtn" type="button" class="text-xs font-cinzel text-rose-300/85 hover:text-rose-200 transition cursor-pointer">
+                    Reset All to ACOTAR Defaults
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Non-Intrusive Toast Message Box -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+        <div id="toastInner" class="px-5 py-2.5 rounded-full bg-night-900 border border-starfall/60 text-starfall-light font-cinzel text-xs tracking-wider shadow-2xl">
+            Saved to the Court of Dreams ✦
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // SAFE EVENT BINDING & ICON FALLBACK HELPERS
+        // =========================================================================
+        function bindEvent(el, eventName, handler) {
+            if (el && typeof el.addEventListener === 'function') {
+                el.addEventListener(eventName, handler);
+            }
+        }
+
+        const FALLBACK_SVGS = {
+            'moon-star': '<svg class="w-3.5 h-3.5 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg>',
+            'eye': '<svg class="w-3.5 h-3.5 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+            'volume-2': '<svg class="w-3.5 h-3.5 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
+            'volume-x': '<svg class="w-3.5 h-3.5 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+            'sparkles': '<svg class="w-3.5 h-3.5 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
+            'lock': '<svg class="w-3.5 h-3.5 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+            'badge-check': '<svg class="w-3.5 h-3.5 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 2.4 3.4-.4.8 3.3 3 1.7-1.2 3.2 1.2 3.2-3 1.7-.8 3.3-3.4-.4L12 22l-2.4-2.4-3.4.4-.8-3.3-3-1.7 1.2-3.2-1.2-3.2 3-1.7.8-3.3 3.4.4Z"/><path d="m9 12 2 2 4-4"/></svg>',
+            'chevron-left': '<svg class="w-4 h-4 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>',
+            'chevron-right': '<svg class="w-4 h-4 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>',
+            'image-plus': '<svg class="w-3.5 h-3.5 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
+            'copy': '<svg class="w-3.5 h-3.5 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+            'x': '<svg class="w-4 h-4 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
+        };
+
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                try {
+                    window.lucide.createIcons();
+                    return;
+                } catch (e) {
+                    // Fall through to inline SVG fallback
+                }
+            }
+            document.querySelectorAll('[data-lucide]').forEach(el => {
+                const name = el.getAttribute('data-lucide');
+                if (FALLBACK_SVGS[name]) {
+                    el.innerHTML = FALLBACK_SVGS[name];
+                }
+            });
+        }
+
+        // =========================================================================
+        // DEFAULT CALENDAR METADATA & COLLECTOR'S EDITION HARDCOVER BOOKS
+        // =========================================================================
+        const DEFAULT_CALENDAR_META = {
+            title: "25 Days of Starlight & Dreams",
+            subtitle: "“To the stars who listen—and the dreams that are answered.”"
+        };
+
+        const BOOK_EDITIONS = {
+            ACOTAR: {
+                title: "A Court of Thorns and Roses",
+                roman: "I",
+                coverClass: "book-acotar",
+                foilEmblem: `<svg class="w-9 h-9 text-starfall-light drop-shadow-[0_0_6px_rgba(251,229,153,0.45)]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="16" stroke-dasharray="2 2"/><path d="M24 11c3.5 3.5 3.5 9 0 12.5-3.5-3.5-3.5-9 0-12.5Z"/><path d="M24 23.5c4.5 0 8 3 8 7-4 0-8-3-8-7Z"/><path d="M24 23.5c-4.5 0-8 3-8 7 4 0 8-3 8-7Z"/><path d="M24 24v14"/><path d="M20 33l4-2 4 2"/></svg>`
+            },
+            ACOMAF: {
+                title: "A Court of Mist and Fury",
+                roman: "II",
+                coverClass: "book-acomaf",
+                foilEmblem: `<svg class="w-9 h-9 text-starfall-light drop-shadow-[0_0_6px_rgba(251,229,153,0.45)]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 7l1.2 3.3L28.5 11.5l-3.3 1.2L24 16l-1.2-3.3-3.3-1.2 3.3-1.2L24 7Z" fill="currentColor"/><path d="M14 13l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="currentColor"/><path d="M34 13l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="currentColor"/><path d="M8 38L19 22l5 7 5-10 11 19H8Z" stroke-linejoin="round"/></svg>`
+            },
+            ACOWAR: {
+                title: "A Court of Wings and Ruin",
+                roman: "III",
+                coverClass: "book-acowar",
+                foilEmblem: `<svg class="w-9 h-9 text-starfall-light drop-shadow-[0_0_6px_rgba(251,229,153,0.45)]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 12l1.5 4.5L30 18l-4.5 1.5L24 24l-1.5-4.5L18 18l4.5-1.5L24 12Z" fill="currentColor"/><path d="M22 25C15 21 9 15 6 11c0 9 4 17 14 21"/><path d="M26 25c7-4 13-10 16-14 0 9-4 17-14 21"/><path d="M24 24v14"/></svg>`
+            },
+            ACOFAS: {
+                title: "A Court of Frost and Starlight",
+                roman: "IV",
+                coverClass: "book-acofas",
+                foilEmblem: `<svg class="w-9 h-9 text-starfall-light drop-shadow-[0_0_6px_rgba(251,229,153,0.45)]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 8v32M8 24h32M12.7 12.7l22.6 22.6M35.3 12.7L12.7 35.3"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg>`
+            },
+            ACOSF: {
+                title: "A Court of Silver Flames",
+                roman: "V",
+                coverClass: "book-acosf",
+                foilEmblem: `<svg class="w-9 h-9 text-starfall-light drop-shadow-[0_0_6px_rgba(251,229,153,0.45)]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 8c5 7 11 12 11 20a11 11 0 0 1-22 0c0-5 3-9 6-13 0 4 2 6 4 6-1-5 1-9 1-13Z"/><path d="M24 21l1.2 3.3 3.3 1.2-3.3 1.2L24 30l-1.2-3.3-3.3-1.2 3.3-1.2L24 21Z" fill="currentColor"/></svg>`
+            }
+        };
+
+        const defaultAdventData = [
+            {
+                day: 1,
+                title: "Rhysand — High Lord of the Night Court",
+                bookKey: "ACOTAR",
+                quote: "“There you are. I’ve been looking for you.”",
+                quoteSource: "Rhysand, A Court of Thorns and Roses",
+                message: "Out of every star in the night sky and every possible timeline, finding you is my biggest blessing. Happy December 1st, my love.",
+                voucher: "Foot Massage",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Rhysand, High Lord of the Night Court, tall heavily muscled broad-shouldered Illyrian warrior male, chiseled jawline, tousled raven-black hair, piercing luminous violet eyes, pointed Fae ears, massive dark bat-like Illyrian wings spread dramatically behind him, half-unbuttoned black silk shirt revealing a sculpted muscular chest and abs, violet-silver starlight swirling around him in Velaris at night",
+                shortPrompt: "BookTok dark fantasy romance portrait of muscular raven-haired High Fae male with violet eyes, unbuttoned black silk shirt, and dark Illyrian wings"
+            },
+            {
+                day: 2,
+                title: "Feyre Archeron — High Lady of the Night Court",
+                bookKey: "ACOMAF",
+                quote: "“He thinks he’ll be remembered as the villain in the story. But I forgot to tell him that the villain is usually the person who locks up the maiden and throws away the key. He was the one who let me out.”",
+                quoteSource: "Feyre, A Court of Mist and Fury",
+                message: "You bring light, courage, and magic into every single day of my life. I love you so much.",
+                voucher: "A Thousand Kisses",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Feyre Archeron, High Lady of the Night Court, canon book-accurate wavy golden-brown hair, luminous blue-gray eyes with flecks of gold, high cheekbones, pointed Fae ears, intricate swirling black Night Court bargain tattoos across her hands and forearms, alluring off-the-shoulder midnight-blue starry silk gown, ethereal wings of pure starlight and shadow unfurling behind her",
+                shortPrompt: "BookTok dark fantasy romance portrait of High Lady with wavy golden-brown hair, blue-gray eyes, black hand tattoos, and wings of starlight and shadow"
+            },
+            {
+                day: 3,
+                title: "Cassian — General of the Illyrian Armies",
+                bookKey: "ACOSF",
+                quote: "“I have no regrets in my life, but this. That we did not have time. That I did not have time with you, Nesta.”",
+                quoteSource: "Cassian, A Court of Silver Flames",
+                message: "No matter how busy life gets, every minute spent with you is the highlight of my day. I want all the time in the world with you.",
+                voucher: "25-Minute Shoulder & Back Massage (No Strings Attached)",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Cassian, heavily muscled broad-shouldered towering Illyrian warrior general, sun-bronzed tan skin, ruggedly handsome chiseled face, tousled shoulder-length dark brown hair, smoldering hazel eyes, pointed Fae ears, colossal dark bat-like Illyrian wings spread wide, sleeveless fitted black Illyrian fighting leathers showing massive muscular arms and chest with glowing crimson-red Siphons",
+                shortPrompt: "BookTok dark fantasy romance portrait of heavily muscled dark-haired Illyrian warrior male with massive dark wings spread wide in sleeveless black fighting leathers"
+            },
+            {
+                day: 4,
+                title: "Nesta Archeron — Lady Death",
+                bookKey: "ACOSF",
+                quote: "“I am the rock against which the surf crashes. Nothing can break me.”",
+                quoteSource: "Nesta, A Court of Silver Flames",
+                message: "You are brilliant and unstoppable. Even on tough days, remember how strong you are.",
+                voucher: "Chick-fil-A",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Nesta Archeron, canon book-accurate golden-brown hair styled in a regal braided crown, sharp high cheekbones, piercing cool blue-gray eyes, full lips, pointed Fae ears, crackling silver-blue Cauldron death-flames swirling around her hands, form-fitting midnight-and-silver Valkyrie warrior leathers",
+                shortPrompt: "BookTok dark fantasy romance portrait of fierce High Fae warrior woman with golden-brown braided crown, blue-gray eyes, and silver-blue flames"
+            },
+            {
+                day: 5,
+                title: "Azriel — Shadowsinger of the Night Court",
+                bookKey: "ACOWAR",
+                quote: "“Be careful how you speak about my High Lady.”",
+                quoteSource: "Azriel, A Court of Wings and Ruin",
+                message: "I will always have your back, always protect your peace, and always be your biggest supporter for the rest of our lives.",
+                voucher: "P.F. Chang's",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Azriel, dangerously handsome brooding sculpted Illyrian Shadowsinger, chiseled cheekbones, dark raven hair, smoldering hazel eyes, pointed Fae ears, colossal dark bat-like Illyrian wings spread wide, open-collared fitted black leather warrior tunic showing a muscular chest, tendrils of living dark shadow coiling around his broad shoulders, glowing cobalt-blue Siphons",
+                shortPrompt: "BookTok dark fantasy romance portrait of dangerously handsome raven-haired Illyrian warrior with dark wings and living shadow wisps"
+            },
+            {
+                day: 6,
+                title: "Morrigan — The Morrigan of the Night Court",
+                bookKey: "ACOMAF",
+                quote: "“Because you’re my family. And I’d do anything to protect my family.”",
+                quoteSource: "Morrigan, A Court of Mist and Fury",
+                message: "You light up every room you enter. Never dim your shine for anyone.",
+                voucher: "Kiwi Run",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Morrigan, canon book-accurate dazzling voluptuous High Fae warrior woman with cascading spun-gold blonde curls, warm expressive brown eyes, red lips, pointed Fae ears, alluring low-cut flowing crimson-red silk gown with gold filigree, warm golden magic glowing around her on a candlelit Velaris balcony",
+                shortPrompt: "BookTok dark fantasy romance portrait of dazzling voluptuous High Fae woman with golden blonde curls and brown eyes in a low-cut crimson silk gown"
+            },
+            {
+                day: 7,
+                title: "Amren — Second to the High Lord",
+                bookKey: "ACOWAR",
+                quote: "“Remember that you are a wolf. And you cannot be caged.”",
+                quoteSource: "Amren, A Court of Wings and Ruin",
+                message: "Never forget how extraordinary you are. Keep chasing every dream you have.",
+                voucher: "One Book of Your Choice on Me",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Amren, canon book-accurate petite ancient High Fae woman with a sleek jet-black chin-length bob and sharp blunt bangs, mesmerizing swirling liquid-silver eyes, pointed Fae ears, alluring dark midnight velvet robes draped with glittering rubies and diamonds in a starry library",
+                shortPrompt: "BookTok dark fantasy portrait of petite ancient High Fae woman with sleek black chin-length bob, blunt bangs, liquid-silver eyes, and dark velvet robes"
+            },
+            {
+                day: 8,
+                title: "Lucien Vanserra — Emissary of the Courts",
+                bookKey: "ACOTAR",
+                quote: "“If I offer you the moon on a string, will you give me a kiss, too?”",
+                quoteSource: "Lucien, A Court of Thorns and Roses",
+                message: "I just love you so much. You deserve the world.",
+                voucher: "Bonefish Grill",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Lucien Vanserra, rakishly handsome sculpted High Fae lord with long flame-auburn hair, a thin diagonal scar across his cheek, one warm russet-brown eye and one intricate whirring golden mechanical eye, pointed Fae ears, unbuttoned burgundy and autumn-gold velvet shirt revealing a muscular toned chest under silver moonlight",
+                shortPrompt: "BookTok dark fantasy romance portrait of rakishly handsome flame-haired High Fae male with unbuttoned velvet shirt and golden mechanical eye"
+            },
+            {
+                day: 9,
+                title: "Elain Archeron — Seer of the Night Court",
+                bookKey: "ACOWAR",
+                quote: "“I hope they all burn in hell.”",
+                quoteSource: "Elain, A Court of Wings and Ruin",
+                message: "Thank you for bringing so much beauty and kindness into my world.",
+                voucher: "Five Guys",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Elain Archeron, canon book-accurate softly radiant High Fae beauty with cascading golden-brown curls, large gentle warm brown eyes, delicate features, pointed Fae ears, alluring off-the-shoulder lilac-amethyst silk gown surrounded by blooming midnight roses and soft starlight",
+                shortPrompt: "BookTok dark fantasy romance portrait of gentle High Fae woman with golden-brown curls and warm brown eyes in an off-the-shoulder amethyst silk gown"
+            },
+            {
+                day: 3,
+                title: "Cassian — General of the Illyrian Armies",
+                bookKey: "ACOSF",
+                quote: "“I have no regrets in my life, but this. That we did not have time. That I did not have time with you, Nesta.”",
+                quoteSource: "Cassian, A Court of Silver Flames",
+                message: "No matter how busy life gets, every minute spent with you is the highlight of my day. I want all the time in the world with you.",
+                voucher: "25-Minute Shoulder & Back Massage (No Strings Attached)",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Cassian, heavily muscled broad-shouldered towering Illyrian warrior general, sun-bronzed tan skin, ruggedly handsome chiseled face, tousled shoulder-length dark brown hair, smoldering hazel eyes, pointed Fae ears, colossal dark bat-like Illyrian wings spread wide, sleeveless fitted black Illyrian fighting leathers showing massive muscular arms and chest with glowing crimson-red Siphons",
+                shortPrompt: "BookTok dark fantasy romance portrait of heavily muscled dark-haired Illyrian warrior male with massive dark wings spread wide in sleeveless black fighting leathers"
+            },
+            {
+                day: 4,
+                title: "Nesta Archeron — Lady Death",
+                bookKey: "ACOSF",
+                quote: "“I am the rock against which the surf crashes. Nothing can break me.”",
+                quoteSource: "Nesta, A Court of Silver Flames",
+                message: "You are brilliant and unstoppable. Even on tough days, remember how strong you are.",
+                voucher: "Chick-fil-A",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Nesta Archeron, striking fierce alluring High Fae warrior queen, regal braided crown of golden-brown hair, sharp piercing blue-gray eyes, full lips, pointed Fae ears, crackling silver-blue ethereal flames swirling from her fingertips, form-fitting midnight-and-silver Valkyrie warrior leathers",
+                shortPrompt: "BookTok dark fantasy romance portrait of fierce alluring High Fae warrior woman with braided crown, blue-gray eyes, and silver-blue flames"
+            },
+            {
+                day: 5,
+                title: "Azriel — Shadowsinger of the Night Court",
+                bookKey: "ACOWAR",
+                quote: "“Be careful how you speak about my High Lady.”",
+                quoteSource: "Azriel, A Court of Wings and Ruin",
+                message: "I will always have your back, always protect your peace, and always be your biggest supporter for the rest of our lives.",
+                voucher: "P.F. Chang's",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Azriel, dangerously handsome brooding sculpted Illyrian Shadowsinger, chiseled cheekbones, dark raven hair, smoldering hazel eyes, pointed Fae ears, colossal dark bat-like Illyrian wings spread wide, open-collared fitted black leather warrior tunic showing a muscular chest, tendrils of living dark shadow coiling around his broad shoulders, glowing cobalt-blue Siphons",
+                shortPrompt: "BookTok dark fantasy romance portrait of dangerously handsome raven-haired Illyrian warrior with dark wings and living shadow wisps"
+            },
+            {
+                day: 6,
+                title: "Morrigan — The Morrigan of the Night Court",
+                bookKey: "ACOMAF",
+                quote: "“Because you’re my family. And I’d do anything to protect my family.”",
+                quoteSource: "Morrigan, A Court of Mist and Fury",
+                message: "You light up every room you enter. Never dim your shine for anyone.",
+                voucher: "Kiwi Run",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Morrigan, dazzling voluptuous High Fae warrior woman with cascading golden blonde curls, warm expressive brown eyes, pointed Fae ears, alluring low-cut flowing crimson silk gown with gold filigree, warm golden magic glowing around her on a candlelit Velaris balcony",
+                shortPrompt: "BookTok dark fantasy romance portrait of dazzling voluptuous High Fae woman with golden curls in a low-cut crimson silk gown"
+            },
+            {
+                day: 7,
+                title: "Amren — Second to the High Lord",
+                bookKey: "ACOWAR",
+                quote: "“Remember that you are a wolf. And you cannot be caged.”",
+                quoteSource: "Amren, A Court of Wings and Ruin",
+                message: "Never forget how extraordinary you are. Keep chasing every dream you have.",
+                voucher: "One Book of Your Choice on Me",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Amren, captivating deadly ancient High Fae woman with a sleek jet-black chin-length bob and sharp bangs, mesmerizing swirling metallic silver eyes, pointed Fae ears, alluring dark midnight velvet robes draped with glittering rubies and diamonds in a starry library",
+                shortPrompt: "BookTok dark fantasy portrait of captivating ancient High Fae woman with sleek black bob, luminous silver eyes, and dark velvet robes"
+            },
+            {
+                day: 8,
+                title: "Lucien Vanserra — Emissary of the Courts",
+                bookKey: "ACOTAR",
+                quote: "“If I offer you the moon on a string, will you give me a kiss, too?”",
+                quoteSource: "Lucien, A Court of Thorns and Roses",
+                message: "I just love you so much. You deserve the world.",
+                voucher: "Bonefish Grill",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Lucien Vanserra, rakishly handsome sculpted High Fae lord with long flame-auburn hair, a thin diagonal scar across his cheek, one warm russet-brown eye and one intricate whirring golden mechanical eye, pointed Fae ears, unbuttoned burgundy and autumn-gold velvet shirt revealing a muscular toned chest under silver moonlight",
+                shortPrompt: "BookTok dark fantasy romance portrait of rakishly handsome flame-haired High Fae male with unbuttoned velvet shirt and golden mechanical eye"
+            },
+            {
+                day: 9,
+                title: "Elain Archeron — Seer of the Night Court",
+                bookKey: "ACOWAR",
+                quote: "“I hope they all burn in hell.”",
+                quoteSource: "Elain, A Court of Wings and Ruin",
+                message: "Thank you for bringing so much beauty and kindness into my world.",
+                voucher: "Five Guys",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Elain Archeron, softly radiant enchanting High Fae beauty with cascading golden-brown curls, gentle warm brown eyes, pointed Fae ears, alluring off-the-shoulder amethyst-and-emerald silk gown surrounded by blooming midnight roses and soft starlight",
+                shortPrompt: "BookTok dark fantasy romance portrait of enchanting High Fae woman with soft golden-brown curls in an off-the-shoulder silk gown"
+            },
+            {
+                day: 10,
+                title: "Prythian Firedrake — Winged Dragon of the Skies",
+                bookKey: "ACOWAR",
+                quote: "“Fire-breathing beasts that had once ruled the skies of Prythian—ancient, terrible, and magnificent.”",
+                quoteSource: "A Court of Wings and Ruin",
+                message: "Our love is the kind of magic legends are written about.",
+                voucher: "Movie Night Out",
+                aiPrompt: "Lush hyper-detailed dark fantasy digital oil-painting of a majestic four-legged Prythian Firedrake dragon perched on a jagged obsidian mountain cliff at twilight, strictly quadrupedal reptilian dragon anatomy with four clawed legs, massive leathery crimson-and-gold veined wings spread wide, horned reptilian dragon head, glowing molten amber dragon eyes, golden fire embers swirling around its jaws",
+                shortPrompt: "Dark fantasy illustration of a majestic four-legged winged crimson-and-gold dragon perched on a mountain cliff at twilight"
+            },
+            {
+                day: 11,
+                title: "The Suriel — Ancient Oracle of Prythian",
+                bookKey: "ACOTAR",
+                quote: "“Stay with the High Lord, human. You’ll live to see everything righted.”",
+                quoteSource: "The Suriel, A Court of Thorns and Roses",
+                message: "Hopelessly in love with you.",
+                voucher: "Let's Get Under the Covers",
+                aiPrompt: "Lush hyper-detailed dark fantasy digital oil-painting of The Suriel in an ancient birch forest bathed in silver moonbeams, tall gaunt mysterious oracle figure draped in a tattered dark velvet cloak, pale weathered skin, elongated ancient hands, haunting wise silver eyes peering beneath a shadowy hood",
+                shortPrompt: "Dark fantasy illustration of a tall mysterious cloaked forest oracle in moonlit silver birch woods"
+            },
+            {
+                day: 12,
+                title: "Tarquin — High Lord of the Summer Court",
+                bookKey: "ACOMAF",
+                quote: "“I want to build a court where High Fae and lesser faeries are equal. Where no one is treated as lesser.”",
+                quoteSource: "Tarquin, A Court of Mist and Fury",
+                message: "Even in the middle of December, you make life feel like summer.",
+                voucher: "A Trip to Any Store (Under $110)",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Tarquin, stunning heavily muscled young High Lord of the Summer Court, rich dark-brown skin, short cropped white-silver hair, striking sea-turquoise eyes, pointed Fae ears, open-collared turquoise and gold silk shirt revealing a sculpted muscular chest and abs beside moonlit ocean waves and white marble arches",
+                shortPrompt: "BookTok dark fantasy romance portrait of muscular dark-skinned High Fae lord with silver hair, sea-turquoise eyes, and open-collared silk shirt"
+            },
+            {
+                day: 13,
+                title: "Helion Spell-Cleaver — High Lord of the Day Court",
+                bookKey: "ACOWAR",
+                quote: "“Knowledge is power, High Lady. And I am a very powerful male.”",
+                quoteSource: "Helion, A Court of Wings and Ruin",
+                message: "Every day with you feels brighter than the sun.",
+                voucher: "Wawa Snacks",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Helion Spell-Cleaver, charismatic heavily muscled High Lord of the Day Court, rich dark bronze skin, long dark hair braided with gold clasps, glowing amber eyes, pointed Fae ears, radiant golden sun-crown, open-collared white and gold silk robes showing a sculpted muscular chest bathed in warm golden sunlight",
+                shortPrompt: "BookTok dark fantasy romance portrait of charismatic heavily muscled High Fae lord with dark bronze skin, golden sun-crown, and open silk robes"
+            },
+            {
+                day: 14,
+                title: "Helion’s Pegasi — Winged Steeds of Day & Dawn",
+                bookKey: "ACOSF",
+                quote: "“According to legend, the pegasuses had come from the island the Prison sat upon—had once fed in fair meadows that had long given way to moss and mist.”",
+                quoteSource: "A Court of Silver Flames",
+                message: "Thank you for lifting my spirits every single day.",
+                voucher: "Your Choice of a Date Night",
+                aiPrompt: "Lush hyper-detailed dark fantasy digital oil-painting of a powerful muscular snowy-white winged Pegasus stallion from the Day Court, colossal iridescent pearl-white feathered wings spread wide, luminous silver mane, intelligent starlit eyes, standing on a golden marble terrace above pastel dawn clouds",
+                shortPrompt: "Dark fantasy illustration of a powerful white winged Pegasus with colossal iridescent feathered wings at dawn"
+            },
+            {
+                day: 15,
+                title: "Kallias & Viviane — High Lord & Lady of Winter",
+                bookKey: "ACOWAR",
+                quote: "“Why can’t I be High Lady as well?”",
+                quoteSource: "Viviane to Kallias, A Court of Wings and Ruin",
+                message: "You are my partner, my equal, and my favorite person. Nothing compares to holding you close.",
+                voucher: "Make Christmas Cookies",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Kallias and Viviane of the Winter Court, broad-shouldered muscular snow-haired Fae lord in frost-silver fur and open-collared velvet coat holding close his canon book-accurate High Lady Viviane with cascading snow-white hair, sparkling ice-blue eyes, pointed Fae ears, and frost-blue silver silk gown amidst falling snow and aurora borealis",
+                shortPrompt: "BookTok dark fantasy romance portrait of muscular snow-haired Winter Court Fae lord and snow-haired ice-eyed High Lady embracing in falling snow"
+            },
+            {
+                day: 16,
+                title: "Thesan — High Lord of the Dawn Court",
+                bookKey: "ACOWAR",
+                quote: "“You will forgive us if we are doubtful. And hesitant to share any plans.”",
+                quoteSource: "Thesan, A Court of Wings and Ruin",
+                message: "Your love is the safest, warmest place I know.",
+                voucher: "ANY TikTok Dance",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Thesan, handsome broad-shouldered muscular High Lord of the Dawn Court, golden-brown hair, luminous rose-gold and amber eyes, pointed Fae ears, open-collared ivory and rose-gold silk robes showing a sculpted chest with glowing Peregryn golden-feathered wings unfurling behind him in the radiant dawn sky",
+                shortPrompt: "BookTok dark fantasy romance portrait of muscular High Fae lord in open-collared ivory and rose-gold silk robes with feathered wings at dawn"
+            },
+            {
+                day: 17,
+                title: "Tamlin — High Lord of the Spring Court",
+                bookKey: "ACOTAR",
+                quote: "“I love you—thorns and all.”",
+                quoteSource: "Tamlin, A Court of Thorns and Roses",
+                message: "I love every part of who you are.",
+                voucher: "Ice Skating",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Tamlin, tall heavily muscled High Lord of the Spring Court, broad shoulders, long wavy golden-blonde hair, piercing emerald-green eyes, pointed Fae ears, unbuttoned emerald-green and gold embroidered tunic revealing a sculpted muscular chest, surrounded by blooming red roses and golden twilight",
+                shortPrompt: "BookTok dark fantasy romance portrait of heavily muscled blonde High Fae male with emerald-green eyes in an unbuttoned green tunic"
+            },
+            {
+                day: 18,
+                title: "Eris Vanserra — Heir to the Autumn Court",
+                bookKey: "ACOSF",
+                quote: "“Did I? Perhaps you should ask Morrigan whether that is true. I think she finally knows the answer.”",
+                quoteSource: "Eris Vanserra, A Court of Silver Flames",
+                message: "You're my grass that was greener on the other side.",
+                voucher: "Mystery Surprise Date Planned 100% By Me",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Eris Vanserra, dangerously handsome sculpted aristocratic High Fae heir of the Autumn Court, chiseled cheekbones, sleek flame-red hair, smoldering amber eyes, pointed Fae ears, fitted open-collared crimson-and-gold velvet coat revealing a toned chest with glowing fire embers floating in the background",
+                shortPrompt: "BookTok dark fantasy romance portrait of dangerously handsome flame-haired High Fae male with smoldering amber eyes and open velvet coat"
+            },
+            {
+                day: 19,
+                title: "The Middengard Wyrm — Beast Under the Mountain",
+                bookKey: "ACOTAR",
+                quote: "“She’s building a trap.” — “But the Middengard—” — “Relies on its scent to see. And Feyre just became invisible.”",
+                quoteSource: "Rhysand, A Court of Thorns and Roses",
+                message: "Roses are red, violets are blue, say the words and I’ll go down on you (please don’t be mad).",
+                voucher: "If Possible, Invite Me Over to Do Your Chores",
+                aiPrompt: "Lush hyper-detailed dark fantasy digital oil-painting of the colossal Middengard Wyrm in an underground cavern Under the Mountain, glistening pale-obsidian armored scales, glowing bioluminescent eyes in the cavern shadows, dramatic flickering torchlight and mist",
+                shortPrompt: "Dark fantasy illustration of a colossal subterranean wyrm serpent in a dramatic torchlit cavern"
+            },
+            {
+                day: 20,
+                title: "The Bone Carver — Death-God of the Prison",
+                bookKey: "ACOWAR",
+                quote: "“It’s a rare person to face who they are and not run from it—not be broken by it.”",
+                quoteSource: "The Bone Carver, A Court of Wings and Ruin",
+                message: "Whenever I look at you, I see my whole future, and I’ve never been happier about where life is taking us.",
+                voucher: "A Relaxed, Laid-Back All-Inclusive Day",
+                aiPrompt: "Lush hyper-detailed dark fantasy digital oil-painting portrait of The Bone Carver in his eerie majestic form, ethereal pale-starlight Fae youth wearing a crown of carved ivory and starlight, haunting silver-white eyes, holding an intricate carved bone totem in a shadowy candlelit chamber",
+                shortPrompt: "Dark fantasy portrait of an ethereal pale-starlight Fae figure wearing an intricate carved ivory crown in candlelight"
+            },
+            {
+                day: 21,
+                title: "Bryaxis — Shadow-Beast of the Library",
+                bookKey: "ACOWAR",
+                quote: "“Sweet Bryaxis has vanished. Do you know what that means?” — “That I have to go hunt it down and put it back in the library?”",
+                quoteSource: "Rhysand & Feyre, A Court of Wings and Ruin",
+                message: "You are my beautiful angel. I can’t wait for you to be my wife someday.",
+                voucher: "Christmas Painting",
+                aiPrompt: "Lush hyper-detailed dark fantasy digital oil-painting of Bryaxis, a mysterious majestic entity woven of swirling midnight shadows, shadowy wings, and glittering constellations gazing through a tall arched Gothic library window overlooking a full moon and starry sky",
+                shortPrompt: "Dark fantasy illustration of a swirling constellation shadow entity gazing out a tall arched library window at the stars"
+            },
+            {
+                day: 22,
+                title: "Gwyn & Emerie — Valkyries Reborn",
+                bookKey: "ACOSF",
+                quote: "“Keep reaching out your hand.”",
+                quoteSource: "Cassian & Nesta, A Court of Silver Flames",
+                message: "No matter what, I will always be there for you in every season, every month, every year, forever.",
+                voucher: "Game Night",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of two canon book-accurate Valkyrie warrior women standing side by side at dawn on a mountain training ring, Emerie with rich warm olive-brown skin, dark wavy curls, dark eyes, and large dark bat-like Illyrian wings spread proudly, beside Gwyn with glowing copper-red wavy hair, large teal-blue eyes, and pointed Fae ears, wearing fitted silver-trimmed warrior leathers",
+                shortPrompt: "BookTok dark fantasy portrait of two Valkyrie warrior women at dawn, olive-skinned dark-curled Emerie with dark Illyrian wings and copper-haired teal-eyed Gwyn"
+            },
+            {
+                day: 23,
+                title: "Ramiel & the Blood Rite — Sacred Mountain",
+                bookKey: "ACOSF",
+                quote: "“Everyone deserves happiness. The road there isn’t easy. It is long, and hard, and often traveled utterly blind. But you keep going. Because you know the destination will be worthwhile.”",
+                quoteSource: "Cassian, A Court of Silver Flames",
+                message: "You're just so simply stunning, nobody can do it better.",
+                voucher: "Pictures at a Place of Your Choosing",
+                aiPrompt: "Lush hyper-detailed dark fantasy digital oil-painting of Mount Ramiel in Illyria at midnight, a towering jagged snow-dusted monolith peak crowned by three brilliant aligned stars blazing in a deep indigo Milky Way sky",
+                shortPrompt: "Dark fantasy landscape of a towering jagged mountain peak at midnight crowned by three blazing stars in a deep blue sky"
+            },
+            {
+                day: 24,
+                title: "Velaris — The City of Starlight",
+                bookKey: "ACOMAF",
+                quote: "“To the people who look at the stars and wish, Rhys.” — “To the stars who listen—and the dreams that are answered.”",
+                quoteSource: "Feyre & Rhysand, A Court of Mist and Fury",
+                message: "Merry Christmas, my 11:11. You are every wish I’ve ever made.",
+                voucher: "Double Up on Any Voucher",
+                aiPrompt: "Lush hyper-detailed dark fantasy digital oil-painting of Velaris, the City of Starlight at night, glowing silver-lit alabaster palaces, the winding Sidra river reflecting thousands of floating star-lanterns and snow, beneath a breathtaking star-filled indigo sky",
+                shortPrompt: "Dark fantasy cityscape of a magical starlit alabaster city along a silver river glowing with lanterns at night"
+            },
+            {
+                day: 25,
+                title: "Winter Solstice in the Night Court",
+                bookKey: "ACOFAS",
+                quote: "“I will never stop being grateful to have you in my life, either, Feyre darling. And no matter what lies ahead, we will face it together. Enjoy every moment of it together.”",
+                quoteSource: "Rhysand, A Court of Frost and Starlight",
+                message: "Ask for it.",
+                voucher: "Anything of Your Choosing",
+                aiPrompt: "Breathtaking BookTok dark fantasy romance fanart masterpiece portrait of Rhysand and Feyre in a passionate intimate embrace beside a grand frosted window on Winter Solstice, broad-shouldered muscular raven-haired violet-eyed Rhysand in an open-collared black silk shirt with massive dark Illyrian wings wrapped protectively around canon book-accurate Feyre with wavy golden-brown hair, blue-gray eyes, black Night Court hand tattoos, and a shimmering midnight-blue and silver gown, falling snow and warm golden candlelight",
+                shortPrompt: "BookTok dark fantasy romance portrait of muscular raven-haired High Lord with dark Illyrian wings embracing golden-brown-haired blue-gray-eyed High Lady"
+            }
+        ];
+
+        // =========================================================================
+        // GEMINI AI PORTRAIT GENERATOR + INDEXEDDB PERSISTENT CACHE
+        // =========================================================================
+        const apiKey = "";
+
+        async function callGeminiImageModel(modelName, promptText, includeAspectRatio) {
+            try {
+                const payload = {
+                    contents: [{ parts: [{ text: promptText }] }],
+                    generationConfig: {
+                        responseModalities: ["IMAGE"]
+                    }
+                };
+                if (includeAspectRatio) {
+                    payload.generationConfig.imageConfig = { aspectRatio: "4:3" };
+                }
+
+                const response = await fetch(
+                    `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`,
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    }
+                );
+
+                if (!response.ok) return null;
+                const result = await response.json();
+                const parts = result?.candidates?.[0]?.content?.parts || [];
+                const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
+                if (!imgPart) return null;
+
+                const mime = imgPart.inlineData.mimeType || "image/png";
+                return `data:${mime};base64,${imgPart.inlineData.data}`;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        async function fetchGeminiPortraitImage(item, variationSeed = 0) {
+            const variationNote = variationSeed > 0
+                ? `, distinct dramatic camera angle and atmospheric lighting variation #${variationSeed}`
+                : '';
+            const fullPrompt = `${item.aiPrompt}${variationNote}. Signature BookTok dark fantasy romance art style, rich painterly oil and digital brushwork, dramatic chiaroscuro rim lighting, breathtaking facial beauty, vivid colors, no text, no watermarks, no borders, full-bleed edge-to-edge composition.`;
+
+            // Primary: gemini-3.1-flash-image
+            let dataUrl = await callGeminiImageModel('gemini-3.1-flash-image', fullPrompt, true);
+            if (dataUrl) return dataUrl;
+
+            // Fallback: gemini-3.1-flash-lite-image
+            const fallbackPrompt = `${item.shortPrompt || item.title}${variationNote}. Lush BookTok dark fantasy romance digital painting, dramatic lighting, no text or watermarks.`;
+            dataUrl = await callGeminiImageModel('gemini-3.1-flash-lite-image', fallbackPrompt, false);
+            return dataUrl;
+        }
+
+        const STORAGE_KEY_DATA = 'acotar_advent_data_v10';
+        const STORAGE_KEY_META = 'acotar_advent_meta_v5';
+        const STORAGE_KEY_OPENED = 'acotar_advent_opened_v2';
+        const STORAGE_KEY_CLAIMED = 'acotar_advent_claimed_v2';
+
+        const PortraitDB = (() => {
+            const PRIMARY_DB = 'AcotarPortraitsDB_v7';
+            const STORE_NAME = 'portraits';
+            let dbPromise = null;
+
+            function openDB() {
+                if (dbPromise) return dbPromise;
+                dbPromise = new Promise((resolve) => {
+                    if (!window.indexedDB) {
+                        resolve(null);
+                        return;
+                    }
+                    try {
+                        const req = indexedDB.open(PRIMARY_DB, 1);
+                        req.onupgradeneeded = (e) => {
+                            const db = e.target.result;
+                            if (!db.objectStoreNames.contains(STORE_NAME)) {
+                                db.createObjectStore(STORE_NAME);
+                            }
+                        };
+                        req.onsuccess = (e) => resolve(e.target.result);
+                        req.onerror = () => resolve(null);
+                    } catch (err) {
+                        resolve(null);
+                    }
+                });
+                return dbPromise;
+            }
+
+            async function get(key) {
+                const db = await openDB();
+                if (!db) return null;
+                return new Promise((resolve) => {
+                    try {
+                        const tx = db.transaction(STORE_NAME, 'readonly');
+                        const store = tx.objectStore(STORE_NAME);
+                        const req = store.get(String(key));
+                        req.onsuccess = () => resolve(req.result || null);
+                        req.onerror = () => resolve(null);
+                    } catch (err) {
+                        resolve(null);
+                    }
+                });
+            }
+
+            async function set(key, value) {
+                const db = await openDB();
+                if (!db) return;
+                return new Promise((resolve) => {
+                    try {
+                        const tx = db.transaction(STORE_NAME, 'readwrite');
+                        const store = tx.objectStore(STORE_NAME);
+                        store.put(value, String(key));
+                        tx.oncomplete = () => resolve();
+                        tx.onerror = () => resolve();
+                    } catch (err) {
+                        resolve();
+                    }
+                });
+            }
+
+            async function del(key) {
+                const db = await openDB();
+                if (!db) return;
+                return new Promise((resolve) => {
+                    try {
+                        const tx = db.transaction(STORE_NAME, 'readwrite');
+                        const store = tx.objectStore(STORE_NAME);
+                        store.delete(String(key));
+                        tx.oncomplete = () => resolve();
+                        tx.onerror = () => resolve();
+                    } catch (err) {
+                        resolve();
+                    }
+                });
+            }
+
+            return { get, set, del };
+        })();
+
+        // =========================================================================
+        // APPLICATION STATE & PERSISTENCE
+        // =========================================================================
+        let adventDays = [];
+        let calendarMeta = { ...DEFAULT_CALENDAR_META };
+        let openedDays = new Set();
+        let claimedVouchers = new Set();
+        let previewAllMode = false;
+        let soundEnabled = true;
+        let activeModalDay = null;
+        let pendingCustomDataUrl = null;
+        let preloaderStarted = false;
+
+        const portraitMemoryCache = new Map();
+        const inFlightPortraitJobs = new Map();
+
+        function loadState() {
+            try {
+                const savedMeta = JSON.parse(localStorage.getItem(STORAGE_KEY_META) || 'null');
+                if (savedMeta && savedMeta.title) {
+                    calendarMeta = { ...DEFAULT_CALENDAR_META, ...savedMeta };
+                }
+            } catch (e) {
+                calendarMeta = { ...DEFAULT_CALENDAR_META };
+            }
+
+            try {
+                const savedDays = JSON.parse(localStorage.getItem(STORAGE_KEY_DATA) || 'null');
+                if (Array.isArray(savedDays) && savedDays.length === 25) {
+                    adventDays = defaultAdventData.map((def, idx) => ({
+                        ...def,
+                        ...(savedDays[idx] || {}),
+                        day: def.day,
+                        aiPrompt: def.aiPrompt,
+                        shortPrompt: def.shortPrompt
+                    }));
+                } else {
+                    adventDays = defaultAdventData.map(d => ({ ...d }));
+                }
+            } catch (e) {
+                adventDays = defaultAdventData.map(d => ({ ...d }));
+            }
+
+            try {
+                const savedOpened = JSON.parse(localStorage.getItem(STORAGE_KEY_OPENED) || '[]');
+                openedDays = new Set(Array.isArray(savedOpened) ? savedOpened : []);
+            } catch (e) {
+                openedDays = new Set();
+            }
+
+            try {
+                const savedClaimed = JSON.parse(localStorage.getItem(STORAGE_KEY_CLAIMED) || '[]');
+                claimedVouchers = new Set(Array.isArray(savedClaimed) ? savedClaimed : []);
+            } catch (e) {
+                claimedVouchers = new Set();
+            }
+        }
+
+        function saveDaysState() {
+            try {
+                localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(adventDays));
+            } catch (e) { /* Ignore quota limits */ }
+        }
+
+        function saveOpenedState() {
+            try {
+                localStorage.setItem(STORAGE_KEY_OPENED, JSON.stringify(Array.from(openedDays)));
+            } catch (e) { /* Ignore */ }
+        }
+
+        function saveClaimedState() {
+            try {
+                localStorage.setItem(STORAGE_KEY_CLAIMED, JSON.stringify(Array.from(claimedVouchers)));
+            } catch (e) { /* Ignore */ }
+        }
+
+        // =========================================================================
+        // CELESTIAL STARLIGHT CHIME (WEB AUDIO API)
+        // =========================================================================
+        let audioCtx = null;
+        function playStarlightChime() {
+            if (!soundEnabled) return;
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!audioCtx) audioCtx = new AudioContextClass();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const now = audioCtx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.065);
+                    gain.gain.setValueAtTime(0.0001, now + i * 0.065);
+                    gain.gain.exponentialRampToValueAtTime(0.045, now + i * 0.065 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.065 + 0.55);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + i * 0.065);
+                    osc.stop(now + i * 0.065 + 0.6);
+                });
+            } catch (e) {
+                // Ignore audio errors on restricted devices
+            }
+        }
+
+        // =========================================================================
+        // PORTRAIT RESOLUTION & BACKGROUND PRELOADER
+        // =========================================================================
+        async function getPortraitForDay(dayNumber, forceRegenerate = false, variationSeed = 0) {
+            const item = adventDays.find(d => d.day === dayNumber);
+            if (!item) return null;
+
+            if (!forceRegenerate) {
+                if (item.customImage) return item.customImage;
+                if (portraitMemoryCache.has(dayNumber)) return portraitMemoryCache.get(dayNumber);
+
+                const cachedCustom = await PortraitDB.get(`custom_${dayNumber}`);
+                if (cachedCustom) {
+                    item.customImage = cachedCustom;
+                    portraitMemoryCache.set(dayNumber, cachedCustom);
+                    return cachedCustom;
+                }
+
+                const cachedAi = await PortraitDB.get(`ai_${dayNumber}`);
+                if (cachedAi) {
+                    portraitMemoryCache.set(dayNumber, cachedAi);
+                    return cachedAi;
+                }
+            }
+
+            if (inFlightPortraitJobs.has(dayNumber) && !forceRegenerate) {
+                return inFlightPortraitJobs.get(dayNumber);
+            }
+
+            const job = (async () => {
+                const generated = await fetchGeminiPortraitImage(item, variationSeed);
+                if (generated) {
+                    portraitMemoryCache.set(dayNumber, generated);
+                    await PortraitDB.set(`ai_${dayNumber}`, generated);
+                }
+                inFlightPortraitJobs.delete(dayNumber);
+                return generated;
+            })();
+
+            inFlightPortraitJobs.set(dayNumber, job);
+            return job;
+        }
+
+        function preloadAllPortraitsInBackground() {
+            if (preloaderStarted) return;
+            preloaderStarted = true;
+
+            const queue = adventDays.map(d => d.day);
+            const CONCURRENCY = 5;
+
+            async function worker() {
+                while (queue.length > 0) {
+                    const dayNum = queue.shift();
+                    if (!dayNum) break;
+                    await getPortraitForDay(dayNum, false, 0);
+                    if (activeModalDay === dayNum) {
+                        const url = portraitMemoryCache.get(dayNum);
+                        if (url) applyModalPortraitImage(url);
+                    }
+                }
+            }
+
+            for (let i = 0; i < CONCURRENCY; i++) {
+                setTimeout(() => { worker(); }, i * 180);
+            }
+        }
+
+        // =========================================================================
+        // DOM REFERENCES
+        // =========================================================================
+        const calendarMainTitle = document.getElementById('calendarMainTitle');
+        const calendarSubtitle = document.getElementById('calendarSubtitle');
+        const calendarGrid = document.getElementById('calendarGrid');
+        const claimedCounterText = document.getElementById('claimedCounterText');
+        const welcomeSplash = document.getElementById('welcomeSplash');
+        const enterCalendarBtn = document.getElementById('enterCalendarBtn');
+
+        const previewToggleBtn = document.getElementById('previewToggleBtn');
+        const previewToggleLabel = document.getElementById('previewToggleLabel');
+        const soundToggleBtn = document.getElementById('soundToggleBtn');
+        const soundIconOn = document.getElementById('soundIconOn');
+        const soundIconOff = document.getElementById('soundIconOff');
+
+        // Reveal Modal Elements
+        const revealModal = document.getElementById('revealModal');
+        const modalDayBadge = document.getElementById('modalDayBadge');
+        const modalBookBadge = document.getElementById('modalBookBadge');
+        const closeRevealModalBtn = document.getElementById('closeRevealModalBtn');
+        const modalImage = document.getElementById('modalImage');
+        const portraitLoadingOverlay = document.getElementById('portraitLoadingOverlay');
+        const portraitErrorOverlay = document.getElementById('portraitErrorOverlay');
+        const retryPortraitBtn = document.getElementById('retryPortraitBtn');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBookCover = document.getElementById('modalBookCover');
+        const modalBookCoverEmblem = document.getElementById('modalBookCoverEmblem');
+        const modalBookCoverTitle = document.getElementById('modalBookCoverTitle');
+        const modalQuote = document.getElementById('modalQuote');
+        const modalQuoteSource = document.getElementById('modalQuoteSource');
+        const modalMessage = document.getElementById('modalMessage');
+        const voucherBox = document.getElementById('voucherBox');
+        const modalVoucherText = document.getElementById('modalVoucherText');
+        const claimVoucherBtn = document.getElementById('claimVoucherBtn');
+        const prevDayBtn = document.getElementById('prevDayBtn');
+        const modalFooterCounter = document.getElementById('modalFooterCounter');
+        const nextDayBtn = document.getElementById('nextDayBtn');
+
+        // Locked Book Modal Elements
+        const lockedModal = document.getElementById('lockedModal');
+        const closeLockedModalBtn = document.getElementById('closeLockedModalBtn');
+
+        // Editor Modal Elements
+        const editorModal = document.getElementById('editorModal');
+        const closeEditorModalBtn = document.getElementById('closeEditorModalBtn');
+        const editorDaySelect = document.getElementById('editorDaySelect');
+        const editDayBook = document.getElementById('editDayBook');
+        const editDayPreviewImg = document.getElementById('editDayPreviewImg');
+        const editDayPreviewPlaceholder = document.getElementById('editDayPreviewPlaceholder');
+        const editDayImageStatus = document.getElementById('editDayImageStatus');
+        const editPhotoFileInput = document.getElementById('editPhotoFileInput');
+        const editorRegenAiBtn = document.getElementById('editorRegenAiBtn');
+        const editDayImageUrl = document.getElementById('editDayImageUrl');
+        const editDayTitle = document.getElementById('editDayTitle');
+        const editDayQuote = document.getElementById('editDayQuote');
+        const editDayQuoteSource = document.getElementById('editDayQuoteSource');
+        const editDayMessage = document.getElementById('editDayMessage');
+        const editDayVoucher = document.getElementById('editDayVoucher');
+        const saveDayChangesBtn = document.getElementById('saveDayChangesBtn');
+        const copyConfigBtn = document.getElementById('copyConfigBtn');
+        const resetAllDataBtn = document.getElementById('resetAllDataBtn');
+
+        const toast = document.getElementById('toast');
+        const toastInner = document.getElementById('toastInner');
+
+        let toastTimer = null;
+        function showToast(text) {
+            if (!toast || !toastInner) return;
+            toastInner.textContent = text;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2400);
+        }
+
+        // =========================================================================
+        // DATE UNLOCKING & GRID RENDERING
+        // =========================================================================
+        function isDayUnlocked(day) {
+            if (previewAllMode) return true;
+            const now = new Date();
+            if (now.getMonth() === 11) {
+                return day <= now.getDate();
+            }
+            return day === 1;
+        }
+
+        function updateCounters() {
+            if (claimedCounterText) {
+                const count = claimedVouchers.size;
+                claimedCounterText.textContent = `${count} ${count === 1 ? 'Voucher' : 'Vouchers'} Claimed`;
+            }
+        }
+
+        function renderCalendarGrid() {
+            if (!calendarGrid) return;
+            calendarGrid.innerHTML = '';
+
+            adventDays.forEach((item) => {
+                const book = BOOK_EDITIONS[item.bookKey] || BOOK_EDITIONS.ACOTAR;
+                const unlocked = isDayUnlocked(item.day);
+                const opened = openedDays.has(item.day);
+                const claimed = claimedVouchers.has(item.day);
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'door-perspective aspect-[2/3] w-full';
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.setAttribute('data-day-card', String(item.day));
+                card.setAttribute('aria-label', `December ${item.day} — ${book.title}`);
+                const highlightFirstGift = item.day === 1 && unlocked && !opened ? 'first-gift-highlight' : '';
+                card.className = `door-card w-full h-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-starfall cursor-pointer ${unlocked ? '' : 'is-locked opacity-90'} ${highlightFirstGift}`;
+
+                // Inner lining behind hardcover front
+                const innerReveal = document.createElement('div');
+                innerReveal.className = 'door-inner-reveal flex flex-col items-center justify-center p-3 text-center';
+                innerReveal.innerHTML = `
+                    <i data-lucide="sparkles" class="w-5 h-5 text-starfall mb-1.5"></i>
+                    <span class="font-cinzel text-[10px] tracking-widest text-starfall-light uppercase">December ${item.day}</span>
+                `;
+
+                // Hardcover Book Front
+                const front = document.createElement('div');
+                front.className = `door-front ${book.coverClass}`;
+
+                const statusBadgeHtml = !unlocked
+                    ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-night-950/60 border border-starfall/30 text-starfall-light/85"><i data-lucide="lock" class="w-3 h-3"></i></span>`
+                    : opened
+                        ? `<span class="px-1.5 py-0.5 rounded-full bg-night-950/65 border border-starfall/45 text-[9px] font-cinzel tracking-wider text-starfall-light uppercase">${claimed ? 'Claimed' : 'Opened'}</span>`
+                        : `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-starfall/20 border border-starfall/60 text-starfall-light animate-pulse"><i data-lucide="sparkles" class="w-3 h-3"></i></span>`;
+
+                front.innerHTML = `
+                    <div class="book-spine-strip" aria-hidden="true">
+                        <span class="book-spine-band"></span>
+                        <span class="book-spine-band"></span>
+                        <span class="font-cinzel text-[8px] font-bold text-starfall-light/80 tracking-tighter">${book.roman}</span>
+                        <span class="book-spine-band"></span>
+                        <span class="book-spine-band"></span>
+                    </div>
+                    <div class="relative z-10 h-full w-full pl-5 pr-2.5 py-2.5 sm:pl-6 sm:pr-3 sm:py-3.5 flex flex-col justify-between items-center text-center">
+                        <!-- Top Row: December Day & Status -->
+                        <div class="w-full flex items-center justify-between gap-1">
+                            <span class="px-2 py-0.5 rounded-full bg-night-950/60 border border-starfall/40 font-cinzel text-[10px] sm:text-xs font-bold tracking-wider text-starfall-light">
+                                DEC ${item.day}
+                            </span>
+                            ${statusBadgeHtml}
+                        </div>
+
+                        <!-- Center: Gold-Foil Emblem & Book Title -->
+                        <div class="flex flex-col items-center justify-center my-auto px-0.5">
+                            <div class="mb-1.5 sm:mb-2 transform transition-transform duration-300 group-hover:scale-105">
+                                ${book.foilEmblem}
+                            </div>
+                            <div class="w-10 h-px bg-gradient-to-r from-transparent via-starfall-light/70 to-transparent mb-1.5 sm:mb-2"></div>
+                            <h3 class="font-cinzel text-[11px] sm:text-xs md:text-[13px] font-bold leading-snug text-starfall-light drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+                                ${book.title}
+                            </h3>
+                        </div>
+
+                        <!-- Bottom Author Foil Stamp -->
+                        <div class="w-full pt-1 border-t border-starfall/20">
+                            <span class="block font-cinzel text-[8px] sm:text-[9px] tracking-[0.22em] text-starfall-light/80 uppercase">
+                                Sarah J. Maas
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+                card.appendChild(innerReveal);
+                card.appendChild(front);
+                wrapper.appendChild(card);
+                calendarGrid.appendChild(wrapper);
+
+                bindEvent(card, 'click', () => handleBookCardClick(item.day, card));
+            });
+
+            updateCounters();
+            refreshIcons();
+        }
+
+        function handleBookCardClick(dayNumber, cardEl) {
+            if (!isDayUnlocked(dayNumber)) {
+                if (cardEl) {
+                    cardEl.classList.remove('animate-ward-shake');
+                    void cardEl.offsetWidth;
+                    cardEl.classList.add('animate-ward-shake');
+                }
+                openLockedModal();
+                return;
+            }
+
+            playStarlightChime();
+            if (cardEl) {
+                cardEl.classList.add('is-swinging');
+            }
+
+            const wasAlreadyOpened = openedDays.has(dayNumber);
+            if (!wasAlreadyOpened) {
+                openedDays.add(dayNumber);
+                saveOpenedState();
+            }
+
+            setTimeout(() => {
+                if (cardEl) cardEl.classList.remove('is-swinging');
+                renderCalendarGrid();
+                openRevealModal(dayNumber);
+            }, 280);
+        }
+
+        // =========================================================================
+        // REVEAL MODAL & LOCKED MODAL LOGIC
+        // =========================================================================
+        function applyModalPortraitImage(url) {
+            if (!modalImage || !portraitLoadingOverlay || !portraitErrorOverlay) return;
+            modalImage.src = url;
+            modalImage.classList.remove('opacity-0');
+            portraitLoadingOverlay.classList.add('hidden');
+            portraitLoadingOverlay.classList.remove('flex');
+            portraitErrorOverlay.classList.add('hidden');
+            portraitErrorOverlay.classList.remove('flex');
+        }
+
+        function updateVoucherUI(dayNumber) {
+            if (!claimVoucherBtn || !voucherBox) return;
+            const isClaimed = claimedVouchers.has(dayNumber);
+            if (isClaimed) {
+                claimVoucherBtn.textContent = 'Claimed ✦';
+                claimVoucherBtn.className = 'w-full sm:w-auto shrink-0 px-4 py-2.5 rounded-xl font-cinzel text-xs font-bold tracking-wider uppercase transition cursor-pointer bg-night-800 text-starfall-light border border-starfall/50';
+                voucherBox.classList.remove('border-dashed');
+                voucherBox.classList.add('border-solid', 'border-starfall');
+            } else {
+                claimVoucherBtn.textContent = 'Claim Voucher';
+                claimVoucherBtn.className = 'w-full sm:w-auto shrink-0 px-4 py-2.5 rounded-xl font-cinzel text-xs font-bold tracking-wider uppercase transition cursor-pointer bg-gradient-to-r from-starfall-dark via-starfall to-starfall-light text-night-950 hover:brightness-110 shadow-starlight';
+                voucherBox.classList.add('border-dashed');
+                voucherBox.classList.remove('border-solid');
+            }
+        }
+
+        async function openRevealModal(dayNumber) {
+            const item = adventDays.find(d => d.day === dayNumber);
+            if (!item || !revealModal) return;
+
+            activeModalDay = dayNumber;
+            const book = BOOK_EDITIONS[item.bookKey] || BOOK_EDITIONS.ACOTAR;
+
+            if (modalDayBadge) modalDayBadge.textContent = `December ${item.day}`;
+            if (modalBookBadge) modalBookBadge.textContent = book.title;
+            if (modalTitle) modalTitle.textContent = item.title;
+            if (modalQuote) modalQuote.textContent = item.quote;
+            if (modalQuoteSource) modalQuoteSource.textContent = `— ${item.quoteSource}`;
+            if (modalMessage) modalMessage.textContent = item.message;
+            if (modalVoucherText) modalVoucherText.textContent = item.voucher;
+            if (modalFooterCounter) modalFooterCounter.textContent = `DAY ${item.day} OF 25`;
+
+            if (modalBookCover) {
+                modalBookCover.className = `book-jacket ${book.coverClass} w-14 h-20 sm:w-20 sm:h-28 shrink-0 flex flex-col justify-between p-1.5 sm:p-2 text-center select-none`;
+            }
+            if (modalBookCoverEmblem) modalBookCoverEmblem.innerHTML = book.foilEmblem;
+            if (modalBookCoverTitle) modalBookCoverTitle.textContent = book.title;
+
+            updateVoucherUI(dayNumber);
+
+            // Show loading overlay while checking cache / summoning portrait
+            if (modalImage) {
+                modalImage.removeAttribute('src');
+                modalImage.classList.add('opacity-0');
+            }
+            if (portraitLoadingOverlay) {
+                portraitLoadingOverlay.classList.remove('hidden');
+                portraitLoadingOverlay.classList.add('flex');
+            }
+            if (portraitErrorOverlay) {
+                portraitErrorOverlay.classList.add('hidden');
+                portraitErrorOverlay.classList.remove('flex');
+            }
+
+            revealModal.classList.remove('hidden');
+            revealModal.scrollTop = 0;
+            refreshIcons();
+
+            const portraitUrl = await getPortraitForDay(dayNumber, false, 0);
+            if (activeModalDay !== dayNumber) return;
+
+            if (portraitUrl) {
+                applyModalPortraitImage(portraitUrl);
+            } else {
+                if (portraitLoadingOverlay) {
+                    portraitLoadingOverlay.classList.add('hidden');
+                    portraitLoadingOverlay.classList.remove('flex');
+                }
+                if (portraitErrorOverlay) {
+                    portraitErrorOverlay.classList.remove('hidden');
+                    portraitErrorOverlay.classList.add('flex');
+                }
+            }
+        }
+
+        function closeRevealModal() {
+            if (!revealModal) return;
+            revealModal.classList.add('hidden');
+            activeModalDay = null;
+        }
+
+        function openLockedModal() {
+            if (!lockedModal) return;
+            lockedModal.classList.remove('hidden');
+            lockedModal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function closeLockedModal() {
+            if (!lockedModal) return;
+            lockedModal.classList.add('hidden');
+            lockedModal.classList.remove('flex');
+        }
+
+        // =========================================================================
+        // EDITOR STUDIO LOGIC (OPTIONAL CUSTOMIZATION)
+        // =========================================================================
+        function populateEditorForm(dayNumber) {
+            const item = adventDays.find(d => d.day === Number(dayNumber)) || adventDays[0];
+            if (!item) return;
+            pendingCustomDataUrl = null;
+            if (editDayBook) editDayBook.value = item.bookKey || 'ACOTAR';
+            if (editDayTitle) editDayTitle.value = item.title || '';
+            if (editDayQuote) editDayQuote.value = item.quote || '';
+            if (editDayQuoteSource) editDayQuoteSource.value = item.quoteSource || '';
+            if (editDayMessage) editDayMessage.value = item.message || '';
+            if (editDayVoucher) editDayVoucher.value = item.voucher || '';
+            if (editDayImageUrl) editDayImageUrl.value = item.customImage && !item.customImage.startsWith('data:') ? item.customImage : '';
+
+            const previewSrc = item.customImage || portraitMemoryCache.get(item.day);
+            if (previewSrc && editDayPreviewImg && editDayPreviewPlaceholder) {
+                editDayPreviewImg.src = previewSrc;
+                editDayPreviewImg.classList.remove('hidden');
+                editDayPreviewPlaceholder.classList.add('hidden');
+            } else if (editDayPreviewImg && editDayPreviewPlaceholder) {
+                editDayPreviewImg.classList.add('hidden');
+                editDayPreviewPlaceholder.classList.remove('hidden');
+            }
+        }
+
+        // =========================================================================
+        // STARFALL CANVAS ANIMATION
+        // =========================================================================
+        function initStarfallCanvas() {
+            const canvas = document.getElementById('starfallCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            let width = (canvas.width = window.innerWidth);
+            let height = (canvas.height = window.innerHeight);
+
+            const staticStars = Array.from({ length: 85 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 1.5 + 0.4,
+                alpha: Math.random() * 0.7 + 0.2,
+                speed: Math.random() * 0.015 + 0.004
+            }));
+
+            const shootingStars = [];
+            function spawnShootingStar() {
+                if (shootingStars.length < 3 && Math.random() < 0.025) {
+                    shootingStars.push({
+                        x: Math.random() * width * 0.85,
+                        y: Math.random() * height * 0.35,
+                        len: Math.random() * 90 + 55,
+                        speed: Math.random() * 5 + 4.5,
+                        alpha: 1
+                    });
+                }
+            }
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (const s of staticStars) {
+                    s.alpha += s.speed;
+                    if (s.alpha > 0.95 || s.alpha < 0.2) s.speed *= -1;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(251, 229, 153, ${s.alpha})`;
+                    ctx.fill();
+                }
+
+                spawnShootingStar();
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const st = shootingStars[i];
+                    const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.55);
+                    grad.addColorStop(0, `rgba(251, 229, 153, ${st.alpha})`);
+                    grad.addColorStop(1, 'rgba(251, 229, 153, 0)');
+
+                    ctx.beginPath();
+                    ctx.moveTo(st.x, st.y);
+                    ctx.lineTo(st.x - st.len, st.y - st.len * 0.55);
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 1.6;
+                    ctx.stroke();
+
+                    st.x += st.speed;
+                    st.y += st.speed * 0.55;
+                    st.alpha -= 0.014;
+                    if (st.alpha <= 0 || st.x > width + 100 || st.y > height + 100) {
+                        shootingStars.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        }
+
+        // =========================================================================
+        // WIRE UP ALL INTERACTIVE CONTROLS
+        // =========================================================================
+        bindEvent(enterCalendarBtn, 'click', () => {
+            playStarlightChime();
+            if (welcomeSplash) {
+                welcomeSplash.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    welcomeSplash.classList.add('hidden');
+                }, 700);
+            }
+        });
+
+        bindEvent(previewToggleBtn, 'click', () => {
+            previewAllMode = !previewAllMode;
+            if (previewToggleLabel) {
+                previewToggleLabel.textContent = `Preview All: ${previewAllMode ? 'ON' : 'OFF'}`;
+            }
+            renderCalendarGrid();
+            showToast(previewAllMode ? 'All 25 Books Unlocked for Preview ✦' : 'Date Lock Restored ✦');
+        });
+
+        bindEvent(soundToggleBtn, 'click', () => {
+            soundEnabled = !soundEnabled;
+            if (soundIconOn) soundIconOn.classList.toggle('hidden', !soundEnabled);
+            if (soundIconOff) soundIconOff.classList.toggle('hidden', soundEnabled);
+            if (soundEnabled) playStarlightChime();
+            showToast(soundEnabled ? 'Starlight Chime On ✦' : 'Starlight Chime Muted');
+        });
+
+        bindEvent(closeRevealModalBtn, 'click', closeRevealModal);
+        bindEvent(revealModal, 'click', (e) => {
+            if (e.target === revealModal || e.target === revealModal.firstElementChild) {
+                closeRevealModal();
+            }
+        });
+
+        bindEvent(retryPortraitBtn, 'click', async () => {
+            if (!activeModalDay) return;
+            const dayNum = activeModalDay;
+            if (portraitErrorOverlay) {
+                portraitErrorOverlay.classList.add('hidden');
+                portraitErrorOverlay.classList.remove('flex');
+            }
+            if (portraitLoadingOverlay) {
+                portraitLoadingOverlay.classList.remove('hidden');
+                portraitLoadingOverlay.classList.add('flex');
+            }
+            const url = await getPortraitForDay(dayNum, true, Date.now() % 97);
+            if (activeModalDay !== dayNum) return;
+            if (url) {
+                applyModalPortraitImage(url);
+            } else {
+                if (portraitLoadingOverlay) {
+                    portraitLoadingOverlay.classList.add('hidden');
+                    portraitLoadingOverlay.classList.remove('flex');
+                }
+                if (portraitErrorOverlay) {
+                    portraitErrorOverlay.classList.remove('hidden');
+                    portraitErrorOverlay.classList.add('flex');
+                }
+            }
+        });
+
+        bindEvent(claimVoucherBtn, 'click', () => {
+            if (!activeModalDay) return;
+            playStarlightChime();
+            if (claimedVouchers.has(activeModalDay)) {
+                claimedVouchers.delete(activeModalDay);
+                showToast('Voucher Unclaimed');
+            } else {
+                claimedVouchers.add(activeModalDay);
+                showToast('Voucher Claimed Under the Stars ✦');
+            }
+            saveClaimedState();
+            updateVoucherUI(activeModalDay);
+            renderCalendarGrid();
+        });
+
+        bindEvent(prevDayBtn, 'click', () => {
+            if (!activeModalDay) return;
+            let target = activeModalDay - 1;
+            while (target >= 1 && !isDayUnlocked(target)) target--;
+            if (target >= 1) {
+                openedDays.add(target);
+                saveOpenedState();
+                renderCalendarGrid();
+                openRevealModal(target);
+            } else {
+                showToast('You are at the first unlocked book ✦');
+            }
+        });
+
+        bindEvent(nextDayBtn, 'click', () => {
+            if (!activeModalDay) return;
+            let target = activeModalDay + 1;
+            while (target <= 25 && !isDayUnlocked(target)) target++;
+            if (target <= 25) {
+                openedDays.add(target);
+                saveOpenedState();
+                renderCalendarGrid();
+                openRevealModal(target);
+            } else {
+                openLockedModal();
+            }
+        });
+
+        bindEvent(closeLockedModalBtn, 'click', closeLockedModal);
+        bindEvent(lockedModal, 'click', (e) => {
+            if (e.target === lockedModal) closeLockedModal();
+        });
+
+        bindEvent(closeEditorModalBtn, 'click', () => {
+            if (editorModal) {
+                editorModal.classList.add('hidden');
+                editorModal.classList.remove('flex');
+            }
+        });
+
+        bindEvent(editorDaySelect, 'change', (e) => {
+            populateEditorForm(e.target.value);
+        });
+
+        bindEvent(editPhotoFileInput, 'change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                pendingCustomDataUrl = reader.result;
+                if (editDayPreviewImg && editDayPreviewPlaceholder) {
+                    editDayPreviewImg.src = pendingCustomDataUrl;
+                    editDayPreviewImg.classList.remove('hidden');
+                    editDayPreviewPlaceholder.classList.add('hidden');
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        bindEvent(editorRegenAiBtn, 'click', async () => {
+            const dayNum = Number(editorDaySelect?.value || 1);
+            const item = adventDays.find(d => d.day === dayNum);
+            if (!item) return;
+            delete item.customImage;
+            pendingCustomDataUrl = null;
+            await PortraitDB.del(`custom_${dayNum}`);
+            await PortraitDB.del(`ai_${dayNum}`);
+            portraitMemoryCache.delete(dayNum);
+            saveDaysState();
+            showToast('Summoning New AI Portrait...');
+            const freshUrl = await getPortraitForDay(dayNum, true, Date.now() % 97);
+            if (freshUrl && editDayPreviewImg && editDayPreviewPlaceholder) {
+                editDayPreviewImg.src = freshUrl;
+                editDayPreviewImg.classList.remove('hidden');
+                editDayPreviewPlaceholder.classList.add('hidden');
+                showToast('New AI Portrait Ready ✦');
+            }
+        });
+
+        bindEvent(saveDayChangesBtn, 'click', async () => {
+            const dayNum = Number(editorDaySelect?.value || 1);
+            const item = adventDays.find(d => d.day === dayNum);
+            if (!item) return;
+
+            item.bookKey = editDayBook?.value || item.bookKey;
+            item.title = editDayTitle?.value.trim() || item.title;
+            item.quote = editDayQuote?.value.trim() || item.quote;
+            item.quoteSource = editDayQuoteSource?.value.trim() || item.quoteSource;
+            item.message = editDayMessage?.value.trim() || item.message;
+            item.voucher = editDayVoucher?.value.trim() || item.voucher;
+
+            const manualUrl = editDayImageUrl?.value.trim();
+            if (pendingCustomDataUrl) {
+                item.customImage = pendingCustomDataUrl;
+                portraitMemoryCache.set(dayNum, pendingCustomDataUrl);
+                await PortraitDB.set(`custom_${dayNum}`, pendingCustomDataUrl);
+            } else if (manualUrl) {
+                item.customImage = manualUrl;
+                portraitMemoryCache.set(dayNum, manualUrl);
+                await PortraitDB.set(`custom_${dayNum}`, manualUrl);
+            }
+
+            saveDaysState();
+            renderCalendarGrid();
+            showToast(`Saved December ${dayNum} ✦`);
+        });
+
+        bindEvent(copyConfigBtn, 'click', () => {
+            const codeText = JSON.stringify(adventDays, null, 2);
+            const ta = document.createElement('textarea');
+            ta.value = codeText;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Config Copied to Clipboard ✦');
+            } catch (e) {
+                showToast('Unable to Copy Config');
+            }
+            document.body.removeChild(ta);
+        });
+
+        bindEvent(resetAllDataBtn, 'click', () => {
+            localStorage.removeItem(STORAGE_KEY_DATA);
+            localStorage.removeItem(STORAGE_KEY_META);
+            localStorage.removeItem(STORAGE_KEY_OPENED);
+            localStorage.removeItem(STORAGE_KEY_CLAIMED);
+            loadState();
+            renderCalendarGrid();
+            populateEditorForm(1);
+            showToast('Reset to ACOTAR Defaults ✦');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeRevealModal();
+                closeLockedModal();
+                if (editorModal) {
+                    editorModal.classList.add('hidden');
+                    editorModal.classList.remove('flex');
+                }
+            }
+        });
+
+        // =========================================================================
+        // INITIALIZE APP ON WINDOW LOAD
+        // =========================================================================
+        async function refreshFemalePortraitsOnce() {
+            const FLAG_KEY = 'acotar_women_portraits_refreshed_v2';
+            try {
+                if (localStorage.getItem(FLAG_KEY)) return;
+                const femaleDays = [2, 4, 6, 7, 9, 15, 22, 25];
+                for (const d of femaleDays) {
+                    portraitMemoryCache.delete(d);
+                    await PortraitDB.del(`ai_${d}`);
+                }
+                localStorage.setItem(FLAG_KEY, '1');
+            } catch (e) {
+                // Ignore storage errors
+            }
+        }
+
+        async function initApp() {
+            loadState();
+
+            if (calendarMainTitle) calendarMainTitle.textContent = calendarMeta.title;
+            if (calendarSubtitle) calendarSubtitle.textContent = calendarMeta.subtitle;
+
+            if (editorDaySelect) {
+                editorDaySelect.innerHTML = adventDays
+                    .map(d => `<option value="${d.day}">December ${d.day} — ${d.title}</option>`)
+                    .join('');
+                populateEditorForm(1);
+            }
+
+            renderCalendarGrid();
+            refreshIcons();
+            initStarfallCanvas();
+
+            await refreshFemalePortraitsOnce();
+            preloadAllPortraitsInBackground();
+        }
+
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
